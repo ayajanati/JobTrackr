@@ -40,7 +40,7 @@ class ApplicationSeleniumTest {
         if (System.getenv("CHROME_BIN") != null) {
             options.setBinary(System.getenv("CHROME_BIN"));
         }
-        options.addArguments("--headless=new", "--window-size=1280,900");
+        options.addArguments("--window-size=1280,900");
         driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(8));
         driver.get("http://127.0.0.1:" + port);
