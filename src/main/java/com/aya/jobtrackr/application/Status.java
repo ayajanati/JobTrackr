@@ -1,7 +1,7 @@
 package com.aya.jobtrackr.application;
 
 public enum Status {
-	APPLIED,
+    APPLIED,
     OA,
     INTERVIEW,
     OFFER,

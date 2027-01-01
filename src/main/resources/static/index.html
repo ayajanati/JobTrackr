@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mes candidatures · JobTrackr</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <strong>
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#3549c9" />
+            <path
+              d="M7 17l6 6L25 9M7 10h8"
+              fill="none"
+              stroke="white"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          JobTrackr
+        </strong>
+        <span>Mon espace</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="title">
+        <h1>Mes candidatures</h1>
+        <button id="addBtn">＋ Nouvelle candidature</button>
+      </section>
+      <section class="metrics" aria-label="Résumé">
+        <div>
+          Total
+          <b id="total">—</b>
+        </div>
+        <div>
+          En attente
+          <b id="pending">—</b>
+        </div>
+        <div>
+          Entretiens
+          <b id="interviews">—</b>
+        </div>
+        <div>
+          Offres
+          <b id="offers">—</b>
+        </div>
+      </section>
+      <p id="notice" role="status"></p>
+      <section class="panel" aria-label="Suivi des candidatures">
+        <div class="tools">
+          <input
+            type="search"
+            id="search"
+            aria-label="Rechercher"
+            placeholder="Rechercher une entreprise, un poste…"
+          />
+          <select id="filter" aria-label="Filtrer par statut">
+            <option value="">Tous les statuts</option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Entreprise</th>
+                <th>Poste</th>
+                <th>Date d’envoi</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="empty">
+          <svg viewBox="0 0 120 90" width="112" aria-hidden="true">
+            <circle cx="60" cy="45" r="42" fill="#edf0ff" />
+            <g stroke="#4855bc" stroke-width="2" stroke-linejoin="round">
+              <path fill="#b2befa" d="M23 72V27h31l7 8h37v37z" />
+              <g transform="rotate(-10 60 45)">
+                <rect x="40" y="14" width="43" height="54" rx="4" fill="white" />
+                <path d="M48 25h17m-17 8h26m-26 8h16" />
+              </g>
+              <path fill="#dae0ff" d="M23 72l9-28h74l-9 28z" />
+            </g>
+          </svg>
+          <h2 id="emptyTitle">Chargement…</h2>
+          <p id="hint"></p>
+          <button id="retry" hidden>Réessayer</button>
+        </div>
+      </section>
+    </main>
+    <dialog id="editor" aria-labelledby="heading">
+      <form id="applicationForm">
+        <h2 id="heading">Nouvelle candidature</h2>
+        <label>
+          Entreprise *
+          <input required maxlength="255" id="company" name="companyName" placeholder="Ex. CGI" />
+        </label>
+        <label>
+          Poste *
+          <input
+            required
+            maxlength="255"
+            id="role"
+            name="roleTitle"
+            placeholder="Ex. QA Engineer"
+          />
+        </label>
+        <label>
+          Statut *
+          <select name="status" id="status" required></select>
+        </label>
+        <label>
+          Date de candidature
+          <input type="date" name="appliedDate" id="date" />
+        </label>
+        <label>
+          Notes
+          <textarea name="notes" rows="3" maxlength="2000"></textarea>
+        </label>
+        <div role="alert" class="error"></div>
+        <footer>
+          <button type="button" class="secondary">Annuler</button>
+          <button id="saveBtn">Enregistrer</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="deleteTitle">
+      <h2 id="deleteTitle">Supprimer la candidature ?</h2>
+      <p id="target"></p>
+      <div role="alert" class="error"></div>
+      <footer>
+        <button class="secondary" autofocus>Annuler</button>
+        <button id="deleteBtn">Supprimer</button>
+      </footer>
+    </dialog>
+  </body>
+</html>

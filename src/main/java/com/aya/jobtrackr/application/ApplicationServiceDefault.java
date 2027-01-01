@@ -1,50 +1,52 @@
 package com.aya.jobtrackr.application;
 
 import java.util.List;
-import java.util.Optional;
-
+import java.util.NoSuchElementException;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional(readOnly = true)
 public class ApplicationServiceDefault implements ApplicationService {
-	private final ApplicationRepository repo;
-	
-	public ApplicationServiceDefault(ApplicationRepository repo) {
-		this.repo = repo;
-	}
-	
-	//Create application
-	public Application saveApplication(Application app) {
-		return repo.save(app);
-	}
-	
-	//Get app by id
-	public Application getById(Long id) {
-		Optional<Application> app = repo.findById(id);
-		if(app.isPresent()) return app.get();
-		else return null;
-	}
-	
-	//Get all applications
-	public List<Application> getAll(){
-		return repo.findAll();
-	}
-	
-	//DeleteApplication
-	public void delete(Long id) {
-		if(getById(id) != null) repo.deleteById(id);
-	}
-	
-	public Application updateApplication(Application updated, Long id) {
-		Application existing = getById(id) ;
-		if(existing != null) {
-			existing.setCompanyName(updated.getCompanyName());
-			existing.setRoleTitle(updated.getRoleTitle());
-			existing.setStatus(updated.getStatus());
-			existing.setAppliedDate(updated.getAppliedDate());
-			existing.setNotes(updated.getNotes());
-			return saveApplication(existing);
-		}
-		else throw new RuntimeException("Application not found with id: " + id);
-}
+    private final ApplicationRepository repository;
+
+    public ApplicationServiceDefault(ApplicationRepository repository) {
+        this.repository = repository;
+    }
+
+    @Override
+    @Transactional
+    public Application saveApplication(Application app) {
+        return repository.save(app);
+    }
+
+    @Override
+    public Application getById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("Candidature introuvable."));
+    }
+
+    @Override
+    public List<Application> getAll() {
+        return repository.findAll(Sort.by(Sort.Direction.DESC, "id"));
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        repository.delete(getById(id));
+    }
+
+    @Override
+    @Transactional
+    public Application updateApplication(Application updated, Long id) {
+        Application existing = getById(id);
+        existing.setCompanyName(updated.getCompanyName());
+        existing.setRoleTitle(updated.getRoleTitle());
+        existing.setStatus(updated.getStatus());
+        existing.setAppliedDate(updated.getAppliedDate());
+        existing.setNotes(updated.getNotes());
+        return repository.save(existing);
+    }
 }
