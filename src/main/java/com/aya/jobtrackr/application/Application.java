@@ -2,6 +2,7 @@ package com.aya.jobtrackr.application;
 
 import java.time.LocalDate;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
@@ -22,6 +23,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Application {
+    public static final int MAX_NOTES_LENGTH = 2000;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,5 +38,6 @@ public class Application {
 
     private LocalDate appliedDate;
 
+    @Column(length = MAX_NOTES_LENGTH)
     private String notes;
 }
